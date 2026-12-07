@@ -1,0 +1,1 @@
+function a(e,o,r){if(!e||!r||!o)return e;let n,t;try{n=new URL(o),t=new URL(e,n.toString())}catch{return e}if(t.origin!==n.origin||t.searchParams.has("token"))return e;const i=e.includes("?")?"&":"?";return`${e}${i}token=${encodeURIComponent(r)}`}export{a};

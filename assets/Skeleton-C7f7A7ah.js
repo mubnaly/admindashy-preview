@@ -1,0 +1,1 @@
+import{n as r,a8 as o,x as d,ai as i,aj as n,y as p,j as c,C as m,F as u}from"./cn-DsqYkDqv.js";var f=u('<div aria-hidden="true"></div>');function g(e,a){r(a,!0);let t=o(a,"class",3,"");var s=f();d(l=>p(s,1,l),[()=>i(n("animate-pulse rounded-lg bg-slate-200 dark:bg-slate-800",t()))]),c(e,s),m()}export{g as S};
