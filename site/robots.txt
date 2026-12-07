@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Sitemap: https://allama.online/sitemap.xml
+LLMs: https://allama.online/llms.txt

@@ -1,0 +1,341 @@
+(function () {
+  'use strict';
+  var D = window.__SITE_DATA__ || {};
+  var P = D.pricing || null;
+  var I = D.integrations || {};
+  var BRAND = D.brand || {};
+
+  function fmt(n) {
+    var v = Number(n);
+    if (!isFinite(v)) return '0';
+    return v.toLocaleString('en-US');
+  }
+
+  function versionByKey(key) {
+    if (!P || !P.versions || !P.versions.length) return null;
+    for (var i = 0; i < P.versions.length; i++) {
+      if (P.versions[i].key === key) return P.versions[i];
+    }
+    return P.versions[0];
+  }
+
+  function rentFor(v, n) {
+    if (!v) return 0;
+    var prev = 0;
+    for (var i = 0; i < v.tiers.length; i++) {
+      var t = v.tiers[i];
+      if (t.upTo === 0 || n <= t.upTo) {
+        return Math.max(t.base + (n - prev) * t.perStudent, v.min);
+      }
+      prev = t.upTo;
+    }
+    return v.min;
+  }
+
+  function competitorPrice(c, n) {
+    for (var i = 0; i < c.tiers.length; i++) {
+      var t = c.tiers[i];
+      if (t.upTo === 0 || n <= t.upTo) return t.price;
+    }
+    return null;
+  }
+
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined && text !== null) node.textContent = text;
+    return node;
+  }
+
+  /* ---------------- calculator ---------------- */
+  var calcRoot = document.querySelector('[data-calc]');
+  var state = { version: P && P.versions && P.versions.length ? P.versions[0].key : '', students: P ? P.studentsDefault : 100, buy: '' };
+
+  function currentVersion() {
+    return versionByKey(state.version);
+  }
+
+  function currentBuy() {
+    var v = currentVersion();
+    if (!v || !v.buy || !v.buy.length) return null;
+    for (var i = 0; i < v.buy.length; i++) {
+      if (v.buy[i].key === state.buy) return v.buy[i];
+    }
+    return v.buy[0];
+  }
+
+  function renderBuy() {
+    var host = calcRoot.querySelector('[data-buy]');
+    var v = currentVersion();
+    if (!host || !v) return;
+    host.innerHTML = '';
+    if (!state.buy && v.buy.length) state.buy = v.buy[0].key;
+    for (var i = 0; i < v.buy.length; i++) {
+      (function (option) {
+        var card = el('button', 'buy');
+        card.type = 'button';
+        card.setAttribute('aria-pressed', option.key === state.buy ? 'true' : 'false');
+        card.appendChild(el('div', 'name', option.name));
+        card.appendChild(el('div', 'price', fmt(option.price) + ' ' + (P.currency || '')));
+        if (option.old) card.appendChild(el('div', 'old', fmt(option.old)));
+        if (option.note) card.appendChild(el('div', 'note', option.note));
+        card.addEventListener('click', function () {
+          state.buy = option.key;
+          renderBuy();
+          syncHidden();
+        });
+        host.appendChild(card);
+      })(v.buy[i]);
+    }
+  }
+
+  function renderCompare() {
+    var host = calcRoot.querySelector('[data-compare]');
+    if (!host || !P) return;
+    host.innerHTML = '';
+    var n = state.students;
+    var v = currentVersion();
+    var ours = rentFor(v, n);
+    var rows = [];
+    for (var i = 0; i < P.competitors.length; i++) {
+      var price = competitorPrice(P.competitors[i], n);
+      if (price !== null) rows.push({ name: P.competitors[i].name, price: price });
+    }
+    for (var j = 0; j < rows.length; j++) {
+      var row = el('div', 'compare-row');
+      row.appendChild(el('b', '', rows[j].name));
+      row.appendChild(el('span', '', fmt(rows[j].price) + ' ' + (P.currency || '') + ' / شهر'));
+      host.appendChild(row);
+    }
+    var mine = el('div', 'compare-row ours');
+    mine.appendChild(el('b', '', BRAND.name ? BRAND.name + ' (' + v.name + ')' : v.name));
+    mine.appendChild(el('span', '', fmt(ours) + ' ' + (P.currency || '') + ' / شهر'));
+    host.appendChild(mine);
+
+    var verdictHost = calcRoot.querySelector('[data-verdict]');
+    if (verdictHost) {
+      var cheapest = null;
+      for (var k = 0; k < rows.length; k++) {
+        if (cheapest === null || rows[k].price < cheapest) cheapest = rows[k].price;
+      }
+      if (cheapest === null) {
+        verdictHost.textContent = '';
+      } else if (cheapest > ours) {
+        verdictHost.textContent = 'أرخص من أرخص منافس معلن بـ ' + fmt(cheapest - ours) + ' ' + (P.currency || '');
+      } else if (cheapest < ours) {
+        verdictHost.textContent = 'أغلى من أرخص منافس معلن بـ ' + fmt(ours - cheapest) + ' ' + (P.currency || '');
+      } else {
+        verdictHost.textContent = 'بنفس سعر أرخص منافس معلن';
+      }
+    }
+  }
+
+  function renderFeatures() {
+    var host = calcRoot.querySelector('[data-features]');
+    var v = currentVersion();
+    if (!host || !v) return;
+    host.innerHTML = '';
+    for (var i = 0; i < v.features.length; i++) {
+      var box = el('div', 'feat');
+      box.appendChild(el('b', '', v.features[i].title));
+      box.appendChild(el('span', '', v.features[i].body));
+      host.appendChild(box);
+    }
+  }
+
+  function syncHidden() {
+    var v = currentVersion();
+    var buy = currentBuy();
+    var form = document.querySelector('[data-lead]');
+    if (!form) return;
+    var set = function (name, value) {
+      var input = form.querySelector('[name="' + name + '"]');
+      if (input) input.value = value === undefined || value === null ? '' : String(value);
+    };
+    set('students', state.students);
+    set('version', v ? v.name : '');
+    set('versionKey', state.version);
+    set('monthlyRent', rentFor(v, state.students));
+    set('buy', buy ? buy.name : '');
+    set('buyKey', buy ? buy.key : '');
+    set('buyPrice', buy ? buy.price : '');
+  }
+
+  function update() {
+    var v = currentVersion();
+    var rent = rentFor(v, state.students);
+    var rentOut = calcRoot.querySelector('[data-rent]');
+    if (rentOut) rentOut.textContent = fmt(rent);
+    var countOut = calcRoot.querySelector('[data-students-out]');
+    if (countOut) countOut.textContent = fmt(state.students);
+    var range = calcRoot.querySelector('[data-students]');
+    if (range && Number(range.value) !== state.students) range.value = String(state.students);
+    var num = calcRoot.querySelector('[data-students-num]');
+    if (num && Number(num.value) !== state.students) num.value = String(state.students);
+    var segs = calcRoot.querySelectorAll('[data-version]');
+    for (var i = 0; i < segs.length; i++) {
+      segs[i].setAttribute('aria-pressed', segs[i].getAttribute('data-version') === state.version ? 'true' : 'false');
+    }
+    renderBuy();
+    renderCompare();
+    renderFeatures();
+    syncHidden();
+  }
+
+  if (calcRoot && P) {
+    var segs = calcRoot.querySelectorAll('[data-version]');
+    for (var s = 0; s < segs.length; s++) {
+      (function (button) {
+        button.addEventListener('click', function () {
+          state.version = button.getAttribute('data-version');
+          state.buy = '';
+          update();
+        });
+      })(segs[s]);
+    }
+    var range = calcRoot.querySelector('[data-students]');
+    if (range) {
+      range.addEventListener('input', function () {
+        state.students = Math.max(1, Math.min(Number(range.value) || 1, P.studentsMax || 5000));
+        update();
+      });
+    }
+    var num = calcRoot.querySelector('[data-students-num]');
+    if (num) {
+      num.addEventListener('input', function () {
+        var n = Number(num.value);
+        if (!isFinite(n) || n < 1) n = 1;
+        state.students = Math.min(n, P.studentsMax || 5000);
+        update();
+      });
+    }
+    update();
+  }
+
+  /* ---------------- lead form ---------------- */
+  var form = document.querySelector('[data-lead]');
+  if (form) {
+    var status = form.querySelector('[data-lead-status]');
+    var submit = form.querySelector('button[type="submit"]');
+
+    var showStatus = function (kind, html) {
+      if (!status) return;
+      status.className = 'lead-status ' + kind;
+      status.innerHTML = html;
+    };
+
+    var whatsappUrl = function (payload) {
+      var number = (I.whatsappNumber || '').replace(/[^0-9]/g, '');
+      if (!number) return '';
+      var text = 'طلب عرض سعر — ' + (BRAND.name || 'العلّامة') + '\n' +
+        'الاسم: ' + payload.name + '\n' +
+        'الموبايل: ' + payload.phone + '\n' +
+        'عدد الطلبة: ' + payload.students + '\n' +
+        'النسخة: ' + payload.versionName + '\n' +
+        'الإيجار الشهري: ' + payload.monthlyRent + ' ' + (payload.currency || '') + '\n' +
+        (payload.buyName ? 'الشراء: ' + payload.buyName + ' (' + payload.buyPrice + ')' : '');
+      return 'https://wa.me/' + number + '?text=' + encodeURIComponent(text);
+    };
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var get = function (name) {
+        var input = form.querySelector('[name="' + name + '"]');
+        return input ? String(input.value || '').trim() : '';
+      };
+      var name = get('name');
+      var phone = get('phone');
+      var email = get('email');
+      var note = get('note');
+      if (name.length < 3) {
+        showStatus('err', 'اكتب اسمك بالكامل.');
+        return;
+      }
+      var digits = phone.replace(/[^0-9]/g, '');
+      if (!(digits.length === 11 && digits.indexOf('01') === 0) && !(digits.length === 12 && digits.indexOf('201') === 0)) {
+        showStatus('err', 'اكتب رقم موبايل مصري صحيح، مثال: 01012345678');
+        return;
+      }
+      var payload = {
+        source: 'allama.online',
+        form: 'price_calculator',
+        page: D.page || '',
+        name: name,
+        phone: phone,
+        email: email,
+        note: note,
+        students: Number(get('students')) || 0,
+        versionKey: get('versionKey'),
+        versionName: get('version'),
+        monthlyRent: Number(get('monthlyRent')) || 0,
+        buyKey: get('buyKey'),
+        buyName: get('buy'),
+        buyPrice: Number(get('buyPrice')) || 0,
+        currency: (P && P.currency) || '',
+        submittedAt: new Date().toISOString(),
+        leadId: 'lead-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8),
+        userAgent: navigator.userAgent
+      };
+
+      var endpoint = (I.leadWebhookUrl || '').trim();
+      var fallback = whatsappUrl(payload);
+
+      if (!endpoint) {
+        if (fallback) {
+          showStatus('ok', 'مفيش رابط إرسال متظبّط على الموقع، فبنبعت طلبك على واتساب. <a href="' + fallback + '" target="_blank" rel="noopener">افتح واتساب وابعت الطلب</a>');
+          window.open(fallback, '_blank', 'noopener');
+        } else {
+          showStatus('err', 'الفورم مش متظبّط على السيرفر بعد. ابعتلنا على واتساب أو تيليجرام من تحت.');
+        }
+        return;
+      }
+
+      if (submit) {
+        submit.disabled = true;
+        submit.setAttribute('data-label', submit.textContent || '');
+        submit.textContent = 'بنبعت...';
+      }
+      showStatus('ok', 'بنبعت طلبك...');
+
+      var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      var timer = controller ? setTimeout(function () { controller.abort(); }, Math.max(5, Number(I.leadTimeoutSeconds) || 15) * 1000) : null;
+
+      fetch(endpoint, {
+        method: 'POST',
+        mode: 'cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        signal: controller ? controller.signal : undefined
+      }).then(function (response) {
+        if (timer) clearTimeout(timer);
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        showStatus('ok', 'وصلنا طلبك. هنرجعلك على ' + phone + ' في أقرب وقت.');
+        form.reset();
+        syncHidden();
+      }).catch(function () {
+        if (timer) clearTimeout(timer);
+        if (fallback) {
+          showStatus('err', 'الإرسال ماحصلش. <a href="' + fallback + '" target="_blank" rel="noopener">ابعت نفس الطلب على واتساب</a>');
+        } else {
+          showStatus('err', 'الإرسال ماحصلش. جرّب تاني بعد شوية.');
+        }
+      }).then(function () {
+        if (submit) {
+          submit.disabled = false;
+          submit.textContent = submit.getAttribute('data-label') || 'ابعت الطلب';
+        }
+      });
+    });
+  }
+
+  /* ---------------- small page behaviour ---------------- */
+  var toggle = document.querySelector('.nav-toggle');
+  var nav = document.querySelector('.site-nav');
+  if (toggle && nav) {
+    nav.addEventListener('click', function (event) {
+      if (event.target && event.target.tagName === 'A') toggle.checked = false;
+    });
+  }
+  var years = document.querySelectorAll('[data-year]');
+  for (var y = 0; y < years.length; y++) years[y].textContent = String(new Date().getFullYear());
+})();
