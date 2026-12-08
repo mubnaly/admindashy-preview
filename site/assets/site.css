@@ -103,7 +103,7 @@ ul,ol{margin:0;padding-inline-start:1.25rem}
 .strip{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line-gold);border-radius:14px;overflow:hidden;background:linear-gradient(180deg,rgba(201,162,39,.09),rgba(201,162,39,0))}
 .stat{padding:34px 30px}
 .stat+.stat{border-inline-start:1px solid rgba(201,162,39,.22)}
-.stat b{display:block;font-size:48px;font-weight:800;letter-spacing:-.02em;line-height:1;color:#fff}
+.stat b{display:block;font-size:44px;font-weight:800;letter-spacing:-.02em;line-height:1.1;color:#fff;white-space:nowrap}
 .stat span{display:block;margin-top:16px;font-size:14px;line-height:1.6;color:var(--muted);font-weight:400}
 @media(max-width:980px){.strip{grid-template-columns:repeat(2,1fr)}.stat:nth-child(3){border-inline-start:0}.stat:nth-child(n+3){border-top:1px solid rgba(201,162,39,.22)}}
 @media(max-width:560px){.strip{grid-template-columns:1fr}.stat+.stat{border-inline-start:0;border-top:1px solid rgba(201,162,39,.22)}.stat b{font-size:40px}}
@@ -160,6 +160,14 @@ input[type=range]{width:100%;accent-color:var(--gold);height:4px;background:tran
 .rec-need b{font-weight:700}
 .rec-need small{color:var(--muted);font-size:12.5px;line-height:1.55}
 .rec-line{margin:0;font-size:16px;color:#CFD6E4;line-height:1.75}
+.rec-costs{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line-gold);border-radius:12px;overflow:hidden;background:linear-gradient(180deg,rgba(201,162,39,.08),rgba(201,162,39,0))}
+.rec-costs .rc{padding:22px 24px}
+.rec-costs .rc+.rc{border-inline-start:1px solid rgba(201,162,39,.22)}
+.rec-costs .rc span{display:block;font-size:12.5px;color:var(--muted)}
+.rec-costs .rc b{display:inline-block;margin-top:12px;font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1;color:#fff}
+.rec-costs .rc i{font-style:normal;font-size:13px;color:var(--gold);margin-inline-start:6px}
+.rec-costs .rc.gap b{color:var(--gold-2)}
+@media(max-width:700px){.rec-costs{grid-template-columns:1fr}.rec-costs .rc+.rc{border-inline-start:0;border-top:1px solid rgba(201,162,39,.22)}}
 .rec-verdict{margin:0;font-weight:700;font-size:16.5px;padding:16px 18px;border-radius:10px;line-height:1.65;background:rgba(201,162,39,.12);border:1px solid var(--line-gold);color:var(--gold-2)}
 .rec-verdict.bad{background:rgba(220,38,38,.12);border-color:rgba(220,38,38,.35);color:#FCA5A5}
 .rec-math{margin-top:4px;font-size:13.5px;color:var(--muted)}
@@ -224,7 +232,8 @@ input[type=range]{width:100%;accent-color:var(--gold);height:4px;background:tran
 .answer-card{max-width:900px;margin:0;background:var(--panel);border:1px solid var(--line);border-inline-start:2px solid var(--gold);border-radius:12px;padding:34px 36px}
 .answer-card h2{font-size:clamp(22px,1.6vw,30px);margin-bottom:12px}
 .answer-lead{font-size:17px;color:#CFD6E4;line-height:1.75}
-.answer-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:22px;margin:26px 0 0}
+.answer-facts{display:grid;grid-template-columns:repeat(2,1fr);gap:26px 40px;margin:28px 0 0}
+@media(max-width:640px){.answer-facts{grid-template-columns:1fr;gap:20px}}
 .answer-facts .fact{margin:0}
 .answer-facts dt{font-size:12.5px;font-weight:700;color:var(--gold);letter-spacing:.04em}
 .answer-facts dd{margin:6px 0 0;font-weight:700;font-size:16px;color:var(--ink)}

@@ -496,8 +496,13 @@
           fmt(buy.price) + ' ' + cur + ' مرة واحدة، وبعدها تجديد ' + fmt(ren) + ' ' + cur + ' كل سنة لحد ' +
           fmt(v.renewal.upTo) + ' طالب.</p>';
         html +=
-          '<p class="rec-line"><b>في السنة:</b> الإيجار ' + fmt(annualRent) + ' ' + cur + '، والشراء ' + fmt(ren) +
-          ' ' + cur + ' تجديد. الإيجار أغلى بـ' + fmt(gap) + ' ' + cur + ' في السنة.</p>';
+          '<div class="rec-costs">' +
+          '<div class="rc"><span>الإيجار في السنة</span><b>' + fmt(annualRent) + '</b><i>' + cur + '</i></div>' +
+          '<div class="rc"><span>تجديد الشراء في السنة</span><b>' + fmt(ren) + '</b><i>' + cur + '</i></div>' +
+          (gap > 0
+            ? '<div class="rc gap"><span>الإيجار أغلى بـ</span><b>' + fmt(gap) + '</b><i>' + cur + ' في السنة</i></div>'
+            : '<div class="rc gap"><span>الفرق في السنة</span><b>0</b><i>' + cur + '</i></div>') +
+          '</div>';
         if (gap > 0) {
           months = Math.ceil((buy.price / gap) * 12);
           var years = buy.price / gap;
