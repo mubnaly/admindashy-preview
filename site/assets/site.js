@@ -225,8 +225,14 @@
     };
 
     var whatsappUrl = function (payload) {
-      var number = (I.whatsappNumber || '').replace(/[^0-9]/g, '');
-      if (!number) return '';
+      var raw = String(I.whatsappNumber || '').trim();
+      if (!raw) return '';
+      var base;
+      if (/^https?:///i.test(raw)) base = raw;
+      else {
+        var digits = raw.replace(/[^0-9]/g, '');
+        base = 'https://wa.me/' + (digits.length >= 8 ? digits : raw.replace(/^@/, ''));
+      }
       var text = 'طلب عرض سعر — ' + (BRAND.name || 'العلّامة') + '\n' +
         'الاسم: ' + payload.name + '\n' +
         'الموبايل: ' + payload.phone + '\n' +
@@ -234,7 +240,7 @@
         'النسخة: ' + payload.versionName + '\n' +
         'الإيجار الشهري: ' + payload.monthlyRent + ' ' + (payload.currency || '') + '\n' +
         (payload.buyName ? 'الشراء: ' + payload.buyName + ' (' + payload.buyPrice + ')' : '');
-      return 'https://wa.me/' + number + '?text=' + encodeURIComponent(text);
+      return base + (base.indexOf('?') >= 0 ? '&' : '?') + 'text=' + encodeURIComponent(text);
     };
 
     form.addEventListener('submit', function (event) {
