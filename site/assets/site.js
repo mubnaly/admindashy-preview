@@ -558,4 +558,31 @@
   }
   var years = document.querySelectorAll('[data-year]');
   for (var y = 0; y < years.length; y++) years[y].textContent = String(new Date().getFullYear());
+
+  /* ---------------- founders' offer countdown ---------------- */
+  var offerBox = document.querySelector('[data-offer-ends]');
+  var offerClock = document.querySelector('[data-offer-clock]');
+  if (offerBox && offerClock) {
+    var offerEnd = Date.parse(offerBox.getAttribute('data-offer-ends') || '');
+    var paintOffer = function () {
+      if (!isFinite(offerEnd)) return;
+      var left = offerEnd - Date.now();
+      if (left <= 0) {
+        offerClock.textContent = 'انتهى العرض';
+        return;
+      }
+      var days = Math.floor(left / 86400000);
+      var hours = Math.floor((left % 86400000) / 3600000);
+      var mins = Math.floor((left % 3600000) / 60000);
+      var put = function (sel, value) {
+        var node = offerClock.querySelector(sel);
+        if (node) node.textContent = value;
+      };
+      put('[data-offer-d]', String(days));
+      put('[data-offer-h]', String(hours));
+      put('[data-offer-m]', String(mins));
+    };
+    paintOffer();
+    setInterval(paintOffer, 30000);
+  }
 })();

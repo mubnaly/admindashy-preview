@@ -266,6 +266,36 @@ input[type=range]{width:100%;accent-color:var(--gold);height:4px;background:tran
 /* ---------- stats (legacy 4-up) ---------- */
 .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
 
+/* ---------- plans table ---------- */
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.plans-wrap{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px 36px 30px;max-width:1000px}
+.plans{width:100%;border-collapse:collapse;font-size:16px}
+.plans th,.plans td{padding:16px 0;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+.plans thead th{font-size:13px;font-weight:700;color:var(--gold);letter-spacing:.04em;border-bottom:1px solid var(--line-gold)}
+.plans thead th:first-child{color:transparent}
+.plans tbody th{font-weight:500;color:var(--ink);padding-inline-end:24px}
+.plans td,.plans thead th:not(:first-child){width:130px;text-align:center}
+.plans tbody tr:last-child th,.plans tbody tr:last-child td{border-bottom:0}
+.plans .yes{color:var(--gold);font-weight:800;font-size:18px}
+.plans .no{color:#55617A;font-weight:700;font-size:18px}
+.plans-rule{margin-top:22px;padding:16px 18px;border:1px solid var(--line-gold);border-radius:10px;background:rgba(201,162,39,.08);color:var(--gold-2);font-size:15px;font-weight:500;line-height:1.7}
+@media(max-width:700px){.plans-wrap{padding:6px 18px 22px}.plans{font-size:14px}.plans td,.plans thead th:not(:first-child){width:64px}.plans tbody th{padding-inline-end:10px}.plans th,.plans td{padding:13px 0}}
+
+/* ---------- founders' offer ---------- */
+.offer{display:grid;grid-template-columns:1.35fr .65fr;gap:40px;align-items:center;border:1px solid var(--line-gold);border-radius:18px;padding:40px 44px;background:linear-gradient(160deg,rgba(201,162,39,.10),rgba(201,162,39,0))}
+.offer-kicker{display:inline-block;font-size:13px;color:var(--gold);letter-spacing:.08em;font-weight:500;margin-bottom:16px}
+.offer h2{font-size:clamp(24px,2vw,36px);line-height:1.24}
+.offer-copy p{margin-top:14px;color:var(--muted);font-size:16px;line-height:1.7;max-width:46ch}
+.offer-side{justify-self:end;text-align:center}
+.offer-clock{display:flex;gap:10px;justify-content:center}
+.offer-clock div{min-width:78px;padding:14px 10px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+.offer-clock b{display:block;font-size:30px;font-weight:800;line-height:1;color:#fff;letter-spacing:-.02em}
+.offer-clock span{display:block;margin-top:8px;font-size:12px;color:var(--muted)}
+.offer-ends{margin-top:16px;font-size:13px;color:var(--gold)}
+@media(max-width:820px){.offer{grid-template-columns:1fr;gap:26px;padding:26px 22px}.offer-side{justify-self:start;text-align:start}}
+.slogan{margin-top:26px;font-size:19px;font-weight:700;color:var(--gold);letter-spacing:-.01em}
+.cta .slogan{margin:0 0 14px;font-size:17px}
+
 /* ---------- cta ---------- */
 .cta{background:linear-gradient(160deg,#0F1A33,#0A1020);border:1px solid var(--line-gold);border-radius:18px;padding:64px 40px;text-align:center}
 .cta h2{font-size:clamp(26px,2vw,42px);line-height:1.24}
