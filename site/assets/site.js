@@ -408,10 +408,34 @@
         '<p class="rec-line"><b>عند ' + fmt(n) + ' طالب:</b> الأساسي ' + fmt(basicRent) + ' ' + cur +
         '، وبرو ' + fmt(proRent) + ' ' + cur + ' في الشهر.</p>';
 
-      // The cheapest plan that covers the count is the answer. Pro never wins on
-      // price, so it is offered as a paid extra, not recommended for a bigger budget.
-      var pick = budget >= basicRent ? basic : null;
-      var pickRent = basicRent;
+      // Needs come from the pro plan's own feature list, so nothing here is
+      // invented: a box only exists if the plan really carries that feature.
+      var needBoxes = recRoot.querySelectorAll('[data-rec-need]');
+      var needs = [];
+      var proTitles = [];
+      for (var k = 0; k < needBoxes.length; k++) {
+        var title = needBoxes[k].getAttribute('data-need-title') || '';
+        proTitles.push(title);
+        if (needBoxes[k].checked) needs.push(title);
+      }
+      var needsText = needs.join('، ');
+      var proExtras = proTitles.join('، ');
+
+      // Cheapest plan that covers the count, unless a ticked need exists only in pro.
+      var pick = null;
+      var reason = 'simple';
+      if (budget >= basicRent) {
+        pick = basic;
+        if (needs.length) {
+          if (budget >= proRent) {
+            pick = pro;
+            reason = 'need';
+          } else {
+            reason = 'need-pricey';
+          }
+        }
+      }
+      var pickRent = pick === pro ? proRent : basicRent;
 
       if (!pick) {
         var affordable = maxAffordable(basic, budget);
@@ -425,12 +449,25 @@
         } else {
           html += '<p class="rec-line">أقل من ' + fmt(basic.min) + ' ' + cur + ' في الشهر مفيش باقة عندنا.</p>';
         }
+      } else if (reason === 'need') {
+        html +=
+          '<p class="rec-verdict good">برو هو اللي فيه ' + needsText + ': ' + fmt(proRent) + ' من ' + fmt(budget) + ' ' + cur + '.</p>';
+        html +=
+          '<p class="rec-line">الأساسي أرخص بـ' + fmt(proRent - basicRent) + ' ' + cur + ' في الشهر، بس مش فيه ' +
+          needsText + '. لو الحاجة دي مش أساسية عندك، الأساسي بـ' + fmt(basicRent) + ' ' + cur + ' بيعمل الشغل.</p>';
+      } else if (reason === 'need-pricey') {
+        html +=
+          '<p class="rec-verdict bad">اللي محتاجه (' + needsText + ') في برو بس، وبرو ' + fmt(proRent) + ' ' + cur +
+          '، وأنت حددت ' + fmt(budget) + ' ' + cur + '، يعني الفرق ' + fmt(proRent - budget) + ' ' + cur + ' في الشهر.</p>';
+        html +=
+          '<p class="rec-line">الأساسي ' + fmt(basicRent) + ' ' + cur + ' بس مش فيه ' + needsText +
+          '، فلو الحاجة دي مش قابلة للتنازل، لازم ترفع الميزانية لبرو.</p>';
       } else {
         html +=
           '<p class="rec-verdict good">الأساسي كفاية لعددك: ' + fmt(basicRent) + ' من ' + fmt(budget) + ' ' + cur +
           '. برو بـ' + fmt(proRent) + ' ' + cur + ' مش بيغطي عدد أكبر من الأساسي، الفرق كله في مزايا.</p>';
         html +=
-          '<p class="rec-line">برو بيضيف الذكاء الاصطناعي، تطبيق باسمك وشعارك، مدرسين وفروع بصلاحيات، وصفحة هبوط باسمك. لو مش محتاج حاجة من دول، الفرق ' +
+          '<p class="rec-line">برو بيضيف ' + proExtras + '. لو مش محتاج حاجة من دول، الفرق ' +
           fmt(proRent - basicRent) + ' ' + cur + ' في الشهر مش هيفرق معاك.</p>';
       }
 
@@ -470,6 +507,8 @@
     };
     recStudents.addEventListener('input', onRecInput);
     recBudget.addEventListener('input', onRecInput);
+    var needInputs = recRoot.querySelectorAll('[data-rec-need]');
+    for (var q = 0; q < needInputs.length; q++) needInputs[q].addEventListener('change', onRecInput);
     renderRec();
   }
 
