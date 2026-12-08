@@ -115,6 +115,7 @@ input[type=range]{width:100%;accent-color:var(--brand)}
 .buy .price{font-size:1.25rem;font-weight:900}
 .buy .old{font-size:.78rem;color:#94a3b8;text-decoration:line-through}
 .buy .note{font-size:.75rem;color:var(--muted);margin-top:4px}
+.buy .renew{font-size:.72rem;color:var(--muted);margin-top:2px;font-weight:600}
 .calc h3{font-size:.98rem;margin-bottom:10px}
 .compare{display:grid;gap:0;border-top:1px solid var(--line)}
 .compare-row{display:flex;justify-content:space-between;gap:12px;padding:9px 2px;border-bottom:1px solid var(--line);font-size:.88rem}

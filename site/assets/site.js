@@ -100,6 +100,10 @@
         card.appendChild(el('div', 'name', option.name));
         card.appendChild(el('div', 'price', fmt(option.price) + ' ' + (P.currency || '')));
         if (option.old) card.appendChild(el('div', 'old', fmt(option.old)));
+        if (v.renewal)
+          card.appendChild(
+            el('div', 'renew', '+ تجديد ' + fmt(v.renewal.perYear) + ' ' + (P.currency || '') + ' كل سنة'),
+          );
         if (option.note) card.appendChild(el('div', 'note', option.note));
         card.addEventListener('click', function () {
           state.buy = option.key;
@@ -480,19 +484,35 @@
 
       var v = pick || basic;
       var buy = cheapestBuy(v);
+      // A purchase is not a one-off: the yearly renewal is what keeps it
+      // running, so rent-versus-buy is a comparison of two yearly costs.
+      var ren = v.renewal ? v.renewal.perYear + Math.max(0, n - v.renewal.upTo) * v.renewal.perStudent : 0;
+      var annualRent = pickRent * 12;
+      var gap = annualRent - ren;
+      var months = 0;
       if (buy) {
-        var months = Math.ceil(buy.price / pickRent);
         html +=
-          '<p class="rec-line"><b>إيجار ولا شراء:</b> أرخص نسخة شراء من ' + v.name + ' (' + buy.name + ') بـ' +
-          fmt(buy.price) + ' ' + cur + '، وده يساوي ' + fmt(months) + ' ' + monthsWord(months) + ' إيجار عند نفس عدد الطلبة.</p>';
-        if (months <= 24) {
-          html +=
-            '<p class="rec-verdict">لو هتفضل على نفس العدد أكتر من ' + fmt(months) +
-            ' ' + monthsWord(months) + '، الشراء أوفر. أقل من كده، الإيجار أوفر.</p>';
+          '<p class="rec-line"><b>الشراء مش دفعة واحدة:</b> أرخص نسخة شراء من ' + v.name + ' (' + buy.name + ') بـ' +
+          fmt(buy.price) + ' ' + cur + ' مرة واحدة، وبعدها تجديد ' + fmt(ren) + ' ' + cur + ' كل سنة لحد ' +
+          fmt(v.renewal.upTo) + ' طالب.</p>';
+        html +=
+          '<p class="rec-line"><b>في السنة:</b> الإيجار ' + fmt(annualRent) + ' ' + cur + '، والشراء ' + fmt(ren) +
+          ' ' + cur + ' تجديد. الإيجار أغلى بـ' + fmt(gap) + ' ' + cur + ' في السنة.</p>';
+        if (gap > 0) {
+          months = Math.ceil((buy.price / gap) * 12);
+          var years = buy.price / gap;
+          if (months <= 24) {
+            html +=
+              '<p class="rec-verdict">الشراء بيسدّ فرقه بعد ' + fmt(months) + ' ' + monthsWord(months) +
+              '. لو هتفضل على نفس العدد أكتر من كده، الشراء أوفر؛ أقل من كده، الإيجار أوفر.</p>';
+          } else {
+            html +=
+              '<p class="rec-verdict">الشراء مش بيسدّ فرقه غير بعد ' + fmt(months) + ' ' + monthsWord(months) +
+              '، يعني ' + years.toFixed(1) + ' سنة. الإيجار أوفر لو مش متأكد إنك هتفضل بنفس العدد كل ده.</p>';
+          }
         } else {
           html +=
-            '<p class="rec-verdict">الشراء مش أوفر إلا لو هتفضل ' + fmt(months) +
-            ' ' + monthsWord(months) + ' أو أكتر، وده وقت طويل. الإيجار أنسب لو مش متأكد.</p>';
+            '<p class="rec-verdict">التجديد السنوي مش أقل من إيجار سنة عند العدد ده، فالإيجار أوفر على طول.</p>';
         }
       }
 
@@ -500,9 +520,13 @@
       html += '<li>الأساسي: ' + bandFormula(basic, n) + '</li>';
       html += '<li>برو: ' + bandFormula(pro, n) + '</li>';
       if (buy) {
-        html +=
-          '<li>الشراء ÷ الإيجار: ' + fmt(buy.price) + ' ÷ ' + fmt(pickRent) + ' = ' +
-          (buy.price / pickRent).toFixed(1) + ' ' + monthsWord(months) + '</li>';
+        html += '<li>إيجار سنة: ' + fmt(pickRent) + ' × 12 = ' + fmt(annualRent) + ' ' + cur + '</li>';
+        html += '<li>تجديد سنة: ' + fmt(ren) + ' ' + cur + ' (لحد ' + fmt(v.renewal.upTo) + ' طالب)</li>';
+        html += '<li>الفرق في السنة: ' + fmt(annualRent) + ' − ' + fmt(ren) + ' = ' + fmt(gap) + ' ' + cur + '</li>';
+        if (gap > 0)
+          html +=
+            '<li>الشراء ÷ الفرق: ' + fmt(buy.price) + ' ÷ ' + fmt(gap) + ' = ' + (buy.price / gap).toFixed(2) +
+            ' سنة = ' + fmt(months) + ' ' + monthsWord(months) + '</li>';
       }
       html += '</ul></details>';
 
