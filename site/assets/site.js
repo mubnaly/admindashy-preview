@@ -72,6 +72,8 @@
   /* ---------------- calculator ---------------- */
   var calcRoot = document.querySelector('[data-calc]');
   var state = { version: P && P.versions && P.versions.length ? P.versions[0].key : '', students: P ? P.studentsDefault : 100, buy: '' };
+  /** Paints the two plan cards and the line under them; replaced inside the calculator block. */
+  var paintPlans = function () {};
 
   function currentVersion() {
     return versionByKey(state.version);
@@ -203,10 +205,47 @@
     renderBuy();
     renderCompare();
     renderFeatures();
+    paintPlans();
     syncHidden();
   }
 
   if (calcRoot && P) {
+    // The framed card is the cheapest plan that covers what he ticked in the
+    // needs block: nothing ticked keeps الأساسي framed, any ticked need moves
+    // the frame to برو. Count never moves the frame.
+    paintPlans = function () {
+      var cards = calcRoot.querySelectorAll('[data-version]');
+      var ticked = document.querySelector('[data-rec-need]:checked');
+      var basic = versionByKey('basic');
+      var pro = versionByKey('pro');
+      var framedKey = ticked && pro ? pro.key : basic ? basic.key : state.version;
+      var n = state.students;
+      for (var i = 0; i < cards.length; i++) {
+        var key = cards[i].getAttribute('data-version');
+        var v = versionByKey(key);
+        var priceNode = cards[i].querySelector('[data-plan-price]');
+        if (priceNode && v) priceNode.textContent = fmt(rentFor(v, n));
+        var badge = cards[i].querySelector('[data-plan-badge]');
+        var on = key === framedKey;
+        cards[i].className = on ? 'plan-card is-framed' : 'plan-card';
+        if (badge) badge.hidden = !on;
+      }
+      var line = calcRoot.querySelector('[data-plan-line]');
+      if (line && basic && pro) {
+        var gap = rentFor(pro, n) - rentFor(basic, n);
+        var cur = ' ' + (P.currency || '') + ' ';
+        if (framedKey === pro.key) {
+          var needTitle = ticked ? ticked.getAttribute('data-need-title') || '' : '';
+          line.textContent = needTitle
+            ? 'اللي اخترته (' + needTitle + ') في برو بس، والأساسي مش بيعمله. برو أغلى بـ ' + fmt(gap) + cur + 'في الشهر.'
+            : 'برو هو اللي بيغطي اللي اخترته، والأساسي مش بيعمله. برو أغلى بـ ' + fmt(gap) + cur + 'في الشهر.';
+        } else {
+          line.textContent =
+            'الأساسي كفاية لعددك. برو بيضيف الذكاء الاصطناعي والغرف الصوتية والبطاقات الذكية بـ ' +
+            fmt(gap) + cur + 'زيادة في الشهر.';
+        }
+      }
+    };
     var segs = calcRoot.querySelectorAll('[data-version]');
     for (var s = 0; s < segs.length; s++) {
       (function (button) {
@@ -540,6 +579,7 @@
 
     var onRecInput = function () {
       renderRec();
+      paintPlans();
     };
     recStudents.addEventListener('input', onRecInput);
     recBudget.addEventListener('input', onRecInput);

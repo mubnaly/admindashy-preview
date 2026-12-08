@@ -266,6 +266,19 @@ input[type=range]{width:100%;accent-color:var(--gold);height:4px;background:tran
 /* ---------- stats (legacy 4-up) ---------- */
 .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
 
+/* ---------- plan cards (the framed one is the cheapest that fits) ---------- */
+.plan-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}
+.plan-card{position:relative;display:flex;flex-direction:column;gap:6px;align-items:flex-start;padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);font-family:inherit;cursor:pointer;text-align:start}
+.plan-card[aria-pressed="true"]{border-color:rgba(255,255,255,.28)}
+.plan-card.is-framed{border-color:var(--gold);background:rgba(201,162,39,.08)}
+.plan-card .pc-name{font-size:13px;color:var(--muted);font-weight:700}
+.plan-card .pc-price{font-size:30px;font-weight:800;line-height:1;letter-spacing:-.02em}
+.plan-card .pc-unit{font-style:normal;font-size:12.5px;color:var(--gold)}
+.plan-card .pc-badge{position:absolute;top:-9px;inset-inline-start:16px;background:var(--gold);color:var(--gold-ink);font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px}
+.plan-card .pc-badge[hidden]{display:none}
+.plan-line{margin-top:14px;font-size:14px;color:var(--muted);line-height:1.65;min-height:1.65em}
+@media(max-width:520px){.plan-card{padding:14px 14px}.plan-card .pc-price{font-size:24px}}
+
 /* ---------- plans table ---------- */
 .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .plans-wrap{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px 36px 30px;max-width:1000px}
