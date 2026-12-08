@@ -373,6 +373,10 @@
       return '';
     };
 
+    var monthsWord = function (m) {
+      return m >= 3 && m <= 10 ? 'شهور' : 'شهر';
+    };
+
     var cheapestBuy = function (v) {
       var best = null;
       for (var i = 0; i < v.buy.length; i++) {
@@ -441,15 +445,15 @@
         var months = Math.ceil(buy.price / pickRent);
         html +=
           '<p class="rec-line"><b>إيجار ولا شراء:</b> أرخص نسخة شراء من ' + v.name + ' (' + buy.name + ') بـ' +
-          fmt(buy.price) + ' ' + cur + '، وده يساوي ' + fmt(months) + ' شهر إيجار عند نفس عدد الطلبة.</p>';
+          fmt(buy.price) + ' ' + cur + '، وده يساوي ' + fmt(months) + ' ' + monthsWord(months) + ' إيجار عند نفس عدد الطلبة.</p>';
         if (months <= 24) {
           html +=
             '<p class="rec-verdict">لو هتفضل على نفس العدد أكتر من ' + fmt(months) +
-            ' شهر، الشراء أوفر. أقل من كده، الإيجار أوفر.</p>';
+            ' ' + monthsWord(months) + '، الشراء أوفر. أقل من كده، الإيجار أوفر.</p>';
         } else {
           html +=
             '<p class="rec-verdict">الشراء مش أوفر إلا لو هتفضل ' + fmt(months) +
-            ' شهر أو أكتر، وده وقت طويل. الإيجار أنسب لو مش متأكد.</p>';
+            ' ' + monthsWord(months) + ' أو أكتر، وده وقت طويل. الإيجار أنسب لو مش متأكد.</p>';
         }
       }
 
@@ -459,7 +463,7 @@
       if (buy) {
         html +=
           '<li>الشراء ÷ الإيجار: ' + fmt(buy.price) + ' ÷ ' + fmt(pickRent) + ' = ' +
-          (buy.price / pickRent).toFixed(1) + ' شهر</li>';
+          (buy.price / pickRent).toFixed(1) + ' ' + monthsWord(months) + '</li>';
       }
       html += '</ul></details>';
 
