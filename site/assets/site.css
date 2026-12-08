@@ -119,6 +119,8 @@ input[type=range]{width:100%;accent-color:var(--brand)}
 .compare{display:grid;gap:0;border-top:1px solid var(--line)}
 .compare-row{display:flex;justify-content:space-between;gap:12px;padding:9px 2px;border-bottom:1px solid var(--line);font-size:.88rem}
 .compare-row b{font-weight:800}
+.compare-row .cname{display:flex;flex-direction:column;gap:2px}
+.compare-note{color:var(--muted);font-size:.74rem;font-weight:600;line-height:1.5}
 .compare-row.ours{color:var(--brand);font-weight:900;background:color-mix(in srgb,var(--brand) 6%,#fff)}
 .verdict{display:inline-block;margin-top:12px;font-size:.82rem;font-weight:800;padding:6px 12px;border-radius:999px;background:color-mix(in srgb,var(--brand) 12%,#fff);color:var(--brand)}
 .feat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}

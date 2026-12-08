@@ -98,13 +98,24 @@
     var ours = rentFor(v, n);
     var rows = [];
     for (var i = 0; i < P.competitors.length; i++) {
-      var price = competitorPrice(P.competitors[i], n);
-      if (price !== null) rows.push({ name: P.competitors[i].name, price: price });
+      var c = P.competitors[i];
+      var price = competitorPrice(c, n);
+      if (price !== null)
+        rows.push({
+          name: c.name,
+          price: price,
+          currency: c.currency || P.currency || '',
+          note: c.note || '',
+          sameCurrency: (c.currency || P.currency || '') === (P.currency || ''),
+        });
     }
     for (var j = 0; j < rows.length; j++) {
       var row = el('div', 'compare-row');
-      row.appendChild(el('b', '', rows[j].name));
-      row.appendChild(el('span', '', fmt(rows[j].price) + ' ' + (P.currency || '') + ' / شهر'));
+      var cname = el('div', 'cname');
+      cname.appendChild(el('b', '', rows[j].name));
+      if (rows[j].note) cname.appendChild(el('small', 'compare-note', rows[j].note));
+      row.appendChild(cname);
+      row.appendChild(el('span', '', fmt(rows[j].price) + ' ' + rows[j].currency + ' / شهر'));
       host.appendChild(row);
     }
     var mine = el('div', 'compare-row ours');
@@ -116,6 +127,7 @@
     if (verdictHost) {
       var cheapest = null;
       for (var k = 0; k < rows.length; k++) {
+        if (!rows[k].sameCurrency) continue;
         if (cheapest === null || rows[k].price < cheapest) cheapest = rows[k].price;
       }
       if (cheapest === null) {
