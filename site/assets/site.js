@@ -240,7 +240,7 @@
       var raw = String(I.whatsappNumber || '').trim();
       if (!raw) return '';
       var base;
-      if (/^https?:///i.test(raw)) base = raw;
+      if (/^https?:\/\//i.test(raw)) base = raw;
       else {
         var digits = raw.replace(/[^0-9]/g, '');
         base = 'https://wa.me/' + (digits.length >= 8 ? digits : raw.replace(/^@/, ''));
