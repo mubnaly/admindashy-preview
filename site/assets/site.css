@@ -54,8 +54,8 @@ ul,ol{margin:0;padding-inline-start:1.25rem}
 }
 
 /* ---------- sections ---------- */
-.section{padding:96px 0}
-.section+.section{padding-top:0}
+.section{padding:76px 0}
+.section+.section{padding-top:76px;border-top:1px solid var(--line)}
 .section.soft{background:transparent}
 .section-head{max-width:840px;margin:0 0 44px;text-align:start}
 .section-head::before{content:"";display:block;width:26px;height:1px;background:var(--gold);margin-bottom:24px}
@@ -138,6 +138,9 @@ input[type=range]{width:100%;accent-color:var(--gold);height:4px;background:tran
 .buy .renew{font-size:12px;color:var(--gold);margin-top:4px;font-weight:500}
 .calc h3{font-size:16px;margin-bottom:14px;color:var(--ink)}
 .compare{display:grid;gap:0;border-top:1px solid var(--line)}
+.compare-panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px 36px 28px;max-width:1000px}
+.compare-panel .compare-note{display:block;margin-top:20px}
+@media(max-width:700px){.compare-panel{padding:6px 20px 22px}}
 .compare-row{display:flex;justify-content:space-between;gap:14px;padding:13px 2px;border-bottom:1px solid var(--line);font-size:15px;color:var(--ink)}
 .compare-row b{font-weight:700}
 .compare-row .cname{display:flex;flex-direction:column;gap:2px}
@@ -228,7 +231,6 @@ input[type=range]{width:100%;accent-color:var(--gold);height:4px;background:tran
 .founder .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 
 /* ---------- quick answer (the block answer engines quote) ---------- */
-.section.answer{padding-top:0}
 .answer-card{max-width:900px;margin:0;background:var(--panel);border:1px solid var(--line);border-inline-start:2px solid var(--gold);border-radius:12px;padding:34px 36px}
 .answer-card h2{font-size:clamp(22px,1.6vw,30px);margin-bottom:12px}
 .answer-lead{font-size:17px;color:#CFD6E4;line-height:1.75}
@@ -302,7 +304,8 @@ input[type=range]{width:100%;accent-color:var(--gold);height:4px;background:tran
   .hero .wrap{grid-template-columns:1fr;gap:44px}
   .hero h1{font-size:36px;line-height:1.26}
   .hero p.hero-sub{font-size:16.5px;max-width:none}
-  .section{padding:64px 0}
+  .section{padding:56px 0}
+  .section+.section{padding-top:56px}
   .section-head{margin-bottom:32px}
   .section-head p{font-size:16px}
   .calc,.rec,.lead{padding:22px;border-radius:14px}
