@@ -20,7 +20,11 @@
   .brand{font-size:20px;font-weight:600;letter-spacing:0}
   .nav{display:flex;gap:34px;font-size:15px;color:var(--muted)}
   .nav a{color:inherit;text-decoration:none}
-  .hero{padding:96px 0 0}
+  .hero{padding:96px 0 0;display:grid;grid-template-columns:1.5fr 1fr;gap:64px;align-items:end}
+.facts{display:grid;gap:0;padding-bottom:6px}
+.fact{padding:0 0 18px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.fact b{display:block;font-size:30px;font-weight:400;line-height:1.1;letter-spacing:-.01em;margin-bottom:6px}
+.fact span{font-size:13.5px;color:var(--muted);font-weight:300}
   .eyebrow{font-size:14px;color:var(--muted);letter-spacing:.02em;margin:0 0 26px}
   h1{font-size:76px;line-height:1.14;font-weight:300;margin:0 0 26px;letter-spacing:-.01em;max-width:16ch}
   .sub{font-size:21px;line-height:1.7;color:var(--muted);max-width:44ch;margin:0 0 40px;font-weight:300}
@@ -49,7 +53,9 @@
     .wrap{padding:0 22px}
     h1{font-size:40px;line-height:1.25}
     .sub{font-size:17px}
-    .hero{padding:56px 0 0}
+    .hero{padding:56px 0 0;grid-template-columns:1fr;gap:38px}
+    .facts{grid-template-columns:1fr 1fr;gap:0 18px}
+    .fact b{font-size:22px}
     .trio{grid-template-columns:1fr;gap:34px}
     .price{grid-template-columns:1fr}
     .pcell+.pcell{border-right:0;padding-right:0}
@@ -65,14 +71,23 @@
 </div></header>
 
 <div class="wrap hero">
-  <p class="eyebrow">نظام إدارة تعليمي كامل باسمك</p>
-  <h1>منصّتك التعليمية، باسمك وبشعارك</h1>
-  <p class="sub">كورسات، حضور، تقارير، واتساب من رقمك أنت.</p>
-  <div class="actions">
-    <a class="btn" href="#">احسب سعرك في دقيقة</a>
-    <a class="link" href="#">حمّل نسخة المدرس</a>
+  <div>
+    <p class="eyebrow">نظام إدارة تعليمي كامل باسمك</p>
+    <h1>منصّتك التعليمية،<br>باسمك وبشعارك</h1>
+    <p class="sub">كورسات، حضور، تقارير، واتساب من رقمك أنت.</p>
+    <div class="actions">
+      <a class="btn" href="#">احسب سعرك في دقيقة</a>
+      <a class="link" href="#">حمّل نسخة المدرس</a>
+    </div>
+    <p class="fine">جرّب ١٤ يوم مجانًا قبل ما تدفع.</p>
   </div>
-  <p class="fine">جرّب ١٤ يوم مجانًا قبل ما تدفع.</p>
+  <div class="facts">
+    <div class="fact"><b>٤٠٠ ج.م</b><span>شهر — لـ١٠٠ طالب، الباقة الأساسية</span></div>
+    <div class="fact"><b>٧٠٠ ج.م</b><span>شهر — باقة برو، تطبيق باسمك</span></div>
+    <div class="fact"><b>١٤٩٩٩ ج.م</b><span>مرة واحدة — النسخة تبقى ملكك</span></div>
+  </div>
+</div>
+<div class="wrap">
   <div class="shot"><img src="../site/shots/dashy-dashboard.png" alt="لوحة البداية في العلّامة"></div>
 </div>
 
