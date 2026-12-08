@@ -187,7 +187,27 @@
     set('buyPrice', buy ? buy.price : '');
   }
 
+  /** A ticked need quotes the plan that covers it; clearing the ticks goes back to الأساسي. */
+  var autoForced = false;
+  function syncVersionToNeeds() {
+    var ticked = document.querySelector('[data-rec-need]:checked');
+    var basic = versionByKey('basic');
+    var pro = versionByKey('pro');
+    if (ticked && pro) {
+      if (state.version !== pro.key) {
+        state.version = pro.key;
+        state.buy = '';
+      }
+      autoForced = true;
+    } else if (autoForced && basic) {
+      autoForced = false;
+      state.version = basic.key;
+      state.buy = '';
+    }
+  }
+
   function update() {
+    syncVersionToNeeds();
     var v = currentVersion();
     var rent = rentFor(v, state.students);
     var rentOut = calcRoot.querySelector('[data-rent]');
@@ -579,7 +599,8 @@
 
     var onRecInput = function () {
       renderRec();
-      paintPlans();
+      if (calcRoot && P) update();
+      else paintPlans();
     };
     recStudents.addEventListener('input', onRecInput);
     recBudget.addEventListener('input', onRecInput);
