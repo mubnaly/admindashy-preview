@@ -123,23 +123,6 @@
     mine.appendChild(el('span', '', fmt(ours) + ' ' + (P.currency || '') + ' / شهر'));
     host.appendChild(mine);
 
-    var verdictHost = calcRoot.querySelector('[data-verdict]');
-    if (verdictHost) {
-      var cheapest = null;
-      for (var k = 0; k < rows.length; k++) {
-        if (!rows[k].sameCurrency) continue;
-        if (cheapest === null || rows[k].price < cheapest) cheapest = rows[k].price;
-      }
-      if (cheapest === null) {
-        verdictHost.textContent = '';
-      } else if (cheapest > ours) {
-        verdictHost.textContent = 'أرخص من أرخص منافس معلن بـ ' + fmt(cheapest - ours) + ' ' + (P.currency || '');
-      } else if (cheapest < ours) {
-        verdictHost.textContent = 'أغلى من أرخص منافس معلن بـ ' + fmt(ours - cheapest) + ' ' + (P.currency || '');
-      } else {
-        verdictHost.textContent = 'بنفس سعر أرخص منافس معلن';
-      }
-    }
   }
 
   function renderFeatures() {
