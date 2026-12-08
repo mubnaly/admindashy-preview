@@ -347,6 +347,133 @@
     });
   }
 
+  /* ---------------- recommender ---------------- */
+  var recRoot = document.querySelector('[data-rec]');
+  if (recRoot && P) {
+    var recStudents = recRoot.querySelector('[data-rec-students]');
+    var recBudget = recRoot.querySelector('[data-rec-budget]');
+    var recOut = recRoot.querySelector('[data-rec-out]');
+
+    // The arithmetic behind a price, so a visitor can check it line by line.
+    var bandFormula = function (v, n) {
+      var prev = 0;
+      for (var i = 0; i < v.tiers.length; i++) {
+        var t = v.tiers[i];
+        if (t.upTo === 0 || n <= t.upTo) {
+          var raw = t.base + (n - prev) * t.perStudent;
+          var text =
+            t.base > 0
+              ? fmt(t.base) + ' + ' + fmt(t.perStudent) + ' × (' + fmt(n) + ' − ' + fmt(prev) + ') = ' + fmt(raw)
+              : fmt(t.perStudent) + ' × ' + fmt(n) + ' = ' + fmt(raw);
+          if (raw < v.min) text += '، والحد الأدنى للباقة ' + fmt(v.min);
+          return text;
+        }
+        prev = t.upTo;
+      }
+      return '';
+    };
+
+    var cheapestBuy = function (v) {
+      var best = null;
+      for (var i = 0; i < v.buy.length; i++) {
+        if (best === null || v.buy[i].price < best.price) best = v.buy[i];
+      }
+      return best;
+    };
+
+    var maxAffordable = function (v, budget) {
+      var best = 0;
+      for (var i = 1; i <= 1000; i++) {
+        if (rentFor(v, i) <= budget) best = i;
+      }
+      return best;
+    };
+
+    var renderRec = function () {
+      var n = Math.max(1, parseInt(recStudents.value, 10) || 0);
+      var budget = Math.max(0, parseInt(recBudget.value, 10) || 0);
+      var basic = versionByKey('basic');
+      var pro = versionByKey('pro');
+      if (!basic || !pro) return;
+      var basicRent = rentFor(basic, n);
+      var proRent = rentFor(pro, n);
+      var cur = P.currency || '';
+      var html = '';
+
+      html +=
+        '<p class="rec-line"><b>عند ' + fmt(n) + ' طالب:</b> الأساسي ' + fmt(basicRent) + ' ' + cur +
+        '، وبرو ' + fmt(proRent) + ' ' + cur + ' في الشهر.</p>';
+
+      var pick = null;
+      if (budget >= proRent) pick = pro;
+      else if (budget >= basicRent) pick = basic;
+      var pickRent = pick === pro ? proRent : basicRent;
+
+      if (!pick) {
+        var affordable = maxAffordable(basic, budget);
+        html +=
+          '<p class="rec-verdict bad">متدخلش في التزام دلوقتي. أرخص باقة (الأساسي) ' + fmt(basicRent) + ' ' + cur +
+          '، وأنت حددت ' + fmt(budget) + ' ' + cur + '، يعني الفرق ' + fmt(basicRent - budget) + ' ' + cur + ' في الشهر.</p>';
+        if (affordable >= 1) {
+          html +=
+            '<p class="rec-line">بالميزانية دي الأساسي بيمشي لحد ' + fmt(affordable) +
+            ' طالب. لو عددك أكبر، إما ترفع الميزانية أو تبدأ بعدد أقل لحد ما تكبر.</p>';
+        } else {
+          html += '<p class="rec-line">أقل من ' + fmt(basic.min) + ' ' + cur + ' في الشهر مفيش باقة عندنا.</p>';
+        }
+      } else if (pick === pro) {
+        html +=
+          '<p class="rec-verdict good">برو داخل ميزانيتك: ' + fmt(proRent) + ' من ' + fmt(budget) + ' ' + cur +
+          '، وفاضل ' + fmt(budget - proRent) + ' ' + cur + '.</p>';
+        html +=
+          '<p class="rec-line">برو بيضيف الذكاء الاصطناعي، تطبيق باسمك وشعارك، مدرسين وفروع بصلاحيات، وصفحة هبوط باسمك.</p>';
+      } else {
+        html +=
+          '<p class="rec-verdict good">الأساسي داخل ميزانيتك: ' + fmt(basicRent) + ' من ' + fmt(budget) + ' ' + cur +
+          '. برو أعلى من ميزانيتك بـ' + fmt(proRent - budget) + ' ' + cur + ' في الشهر.</p>';
+        html +=
+          '<p class="rec-line">الأساسي فيه الواتساب من رقمك، متابعة الغياب، الحضور والتقارير. اللي بيزيد في برو هو AI وتطبيق باسمك وصلاحيات المدرسين.</p>';
+      }
+
+      var v = pick || basic;
+      var buy = cheapestBuy(v);
+      if (buy) {
+        var months = Math.ceil(buy.price / pickRent);
+        html +=
+          '<p class="rec-line"><b>إيجار ولا شراء:</b> أرخص نسخة شراء من ' + v.name + ' (' + buy.name + ') بـ' +
+          fmt(buy.price) + ' ' + cur + '، وده يساوي ' + fmt(months) + ' شهر إيجار عند نفس عدد الطلبة.</p>';
+        if (months <= 24) {
+          html +=
+            '<p class="rec-verdict">لو هتفضل على نفس العدد أكتر من ' + fmt(months) +
+            ' شهر، الشراء أوفر. أقل من كده، الإيجار أوفر.</p>';
+        } else {
+          html +=
+            '<p class="rec-verdict">الشراء مش أوفر إلا لو هتفضل ' + fmt(months) +
+            ' شهر أو أكتر، وده وقت طويل. الإيجار أنسب لو مش متأكد.</p>';
+        }
+      }
+
+      html += '<details class="rec-math"><summary>الحساب</summary><ul>';
+      html += '<li>الأساسي: ' + bandFormula(basic, n) + '</li>';
+      html += '<li>برو: ' + bandFormula(pro, n) + '</li>';
+      if (buy) {
+        html +=
+          '<li>الشراء ÷ الإيجار: ' + fmt(buy.price) + ' ÷ ' + fmt(pickRent) + ' = ' +
+          (buy.price / pickRent).toFixed(1) + ' شهر</li>';
+      }
+      html += '</ul></details>';
+
+      recOut.innerHTML = html;
+    };
+
+    var onRecInput = function () {
+      renderRec();
+    };
+    recStudents.addEventListener('input', onRecInput);
+    recBudget.addEventListener('input', onRecInput);
+    renderRec();
+  }
+
   /* ---------------- small page behaviour ---------------- */
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.querySelector('.site-nav');
