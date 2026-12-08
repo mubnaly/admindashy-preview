@@ -116,7 +116,7 @@
   }
 
   function renderCompare() {
-    var host = calcRoot.querySelector('[data-compare]');
+    var host = document.querySelector('[data-compare]');
     if (!host || !P) return;
     host.innerHTML = '';
     var n = state.students;
