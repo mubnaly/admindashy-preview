@@ -408,10 +408,10 @@
         '<p class="rec-line"><b>عند ' + fmt(n) + ' طالب:</b> الأساسي ' + fmt(basicRent) + ' ' + cur +
         '، وبرو ' + fmt(proRent) + ' ' + cur + ' في الشهر.</p>';
 
-      var pick = null;
-      if (budget >= proRent) pick = pro;
-      else if (budget >= basicRent) pick = basic;
-      var pickRent = pick === pro ? proRent : basicRent;
+      // The cheapest plan that covers the count is the answer. Pro never wins on
+      // price, so it is offered as a paid extra, not recommended for a bigger budget.
+      var pick = budget >= basicRent ? basic : null;
+      var pickRent = basicRent;
 
       if (!pick) {
         var affordable = maxAffordable(basic, budget);
@@ -425,18 +425,13 @@
         } else {
           html += '<p class="rec-line">أقل من ' + fmt(basic.min) + ' ' + cur + ' في الشهر مفيش باقة عندنا.</p>';
         }
-      } else if (pick === pro) {
-        html +=
-          '<p class="rec-verdict good">برو داخل ميزانيتك: ' + fmt(proRent) + ' من ' + fmt(budget) + ' ' + cur +
-          '، وفاضل ' + fmt(budget - proRent) + ' ' + cur + '.</p>';
-        html +=
-          '<p class="rec-line">برو بيضيف الذكاء الاصطناعي، تطبيق باسمك وشعارك، مدرسين وفروع بصلاحيات، وصفحة هبوط باسمك.</p>';
       } else {
         html +=
-          '<p class="rec-verdict good">الأساسي داخل ميزانيتك: ' + fmt(basicRent) + ' من ' + fmt(budget) + ' ' + cur +
-          '. برو أعلى من ميزانيتك بـ' + fmt(proRent - budget) + ' ' + cur + ' في الشهر.</p>';
+          '<p class="rec-verdict good">الأساسي كفاية لعددك: ' + fmt(basicRent) + ' من ' + fmt(budget) + ' ' + cur +
+          '. برو بـ' + fmt(proRent) + ' ' + cur + ' مش بيغطي عدد أكبر من الأساسي، الفرق كله في مزايا.</p>';
         html +=
-          '<p class="rec-line">الأساسي فيه الواتساب من رقمك، متابعة الغياب، الحضور والتقارير. اللي بيزيد في برو هو AI وتطبيق باسمك وصلاحيات المدرسين.</p>';
+          '<p class="rec-line">برو بيضيف الذكاء الاصطناعي، تطبيق باسمك وشعارك، مدرسين وفروع بصلاحيات، وصفحة هبوط باسمك. لو مش محتاج حاجة من دول، الفرق ' +
+          fmt(proRent - basicRent) + ' ' + cur + ' في الشهر مش هيفرق معاك.</p>';
       }
 
       var v = pick || basic;
