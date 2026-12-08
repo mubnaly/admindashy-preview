@@ -32,6 +32,22 @@
     return v.min;
   }
 
+  function redactedName(prefix) {
+    var wrap = document.createElement('span');
+    wrap.className = 'cname-b';
+    wrap.setAttribute('role', 'img');
+    wrap.setAttribute('aria-label', 'اسم المنافس محجوب');
+    var head = document.createElement('span');
+    head.setAttribute('aria-hidden', 'true');
+    head.textContent = prefix || '';
+    var bar = document.createElement('span');
+    bar.className = 'redact';
+    bar.setAttribute('aria-hidden', 'true');
+    wrap.appendChild(head);
+    wrap.appendChild(bar);
+    return wrap;
+  }
+
   function competitorPrice(c, n) {
     for (var i = 0; i < c.tiers.length; i++) {
       var t = c.tiers[i];
@@ -102,7 +118,7 @@
       var price = competitorPrice(c, n);
       if (price !== null)
         rows.push({
-          name: c.name,
+          prefix: c.prefix || '',
           price: price,
           currency: c.currency || P.currency || '',
           note: c.note || '',
@@ -112,7 +128,9 @@
     for (var j = 0; j < rows.length; j++) {
       var row = el('div', 'compare-row');
       var cname = el('div', 'cname');
-      cname.appendChild(el('b', '', rows[j].name));
+      var namenode = document.createElement('b');
+      namenode.appendChild(redactedName(rows[j].prefix));
+      cname.appendChild(namenode);
       if (rows[j].note) cname.appendChild(el('small', 'compare-note', rows[j].note));
       row.appendChild(cname);
       row.appendChild(el('span', '', fmt(rows[j].price) + ' ' + rows[j].currency + ' / شهر' + (rows[j].sameCurrency ? '' : ' (مش بالجنيه)')));

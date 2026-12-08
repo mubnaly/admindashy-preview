@@ -1,0 +1,1 @@
+import{Q as a}from"./index-BdbXYf-K.js";const e={async me(){return a("local_ccdash_get_my_profile",{})},async save(c){return a("local_ccdash_save_my_profile",c)},async diagnostic(){return a("local_ccdash_get_tenant_diagnostic",{})}};export{e as p};
