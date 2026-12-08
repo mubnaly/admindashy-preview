@@ -115,7 +115,7 @@
       cname.appendChild(el('b', '', rows[j].name));
       if (rows[j].note) cname.appendChild(el('small', 'compare-note', rows[j].note));
       row.appendChild(cname);
-      row.appendChild(el('span', '', fmt(rows[j].price) + ' ' + rows[j].currency + ' / شهر'));
+      row.appendChild(el('span', '', fmt(rows[j].price) + ' ' + rows[j].currency + ' / شهر' + (rows[j].sameCurrency ? '' : ' (مش بالجنيه)')));
       host.appendChild(row);
     }
     var mine = el('div', 'compare-row ours');
