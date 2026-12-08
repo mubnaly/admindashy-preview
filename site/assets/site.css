@@ -274,7 +274,7 @@ input[type=range]{width:100%;accent-color:var(--gold);height:4px;background:tran
 .plan-card .pc-name{font-size:13px;color:var(--muted);font-weight:700}
 .plan-card .pc-price{font-size:30px;font-weight:800;line-height:1;letter-spacing:-.02em}
 .plan-card .pc-unit{font-style:normal;font-size:12.5px;color:var(--gold)}
-.plan-card .pc-badge{position:absolute;top:-9px;inset-inline-start:16px;background:var(--gold);color:var(--gold-ink);font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px}
+.plan-card .pc-badge{position:absolute;top:-9px;right:16px;left:auto;background:var(--gold);color:var(--gold-ink);font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px}
 .plan-card .pc-badge[hidden]{display:none}
 .plan-line{margin-top:14px;font-size:14px;color:var(--muted);line-height:1.65;min-height:1.65em}
 @media(max-width:520px){.plan-card{padding:14px 14px}.plan-card .pc-price{font-size:24px}}
