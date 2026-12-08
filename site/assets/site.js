@@ -32,19 +32,25 @@
     return v.min;
   }
 
-  function redactedName(prefix) {
+  function redactedName(head, tail) {
     var wrap = document.createElement('span');
     wrap.className = 'cname-b';
     wrap.setAttribute('role', 'img');
     wrap.setAttribute('aria-label', 'اسم المنافس محجوب');
-    var head = document.createElement('span');
-    head.setAttribute('aria-hidden', 'true');
-    head.textContent = prefix || '';
+    var headNode = document.createElement('span');
+    headNode.setAttribute('aria-hidden', 'true');
+    headNode.textContent = head || '';
     var bar = document.createElement('span');
     bar.className = 'redact';
     bar.setAttribute('aria-hidden', 'true');
-    wrap.appendChild(head);
+    wrap.appendChild(headNode);
     wrap.appendChild(bar);
+    if (tail) {
+      var tailNode = document.createElement('span');
+      tailNode.setAttribute('aria-hidden', 'true');
+      tailNode.textContent = tail;
+      wrap.appendChild(tailNode);
+    }
     return wrap;
   }
 
@@ -118,7 +124,8 @@
       var price = competitorPrice(c, n);
       if (price !== null)
         rows.push({
-          prefix: c.prefix || '',
+          head: c.head || '',
+          tail: c.tail || '',
           price: price,
           currency: c.currency || P.currency || '',
           note: c.note || '',
@@ -129,7 +136,7 @@
       var row = el('div', 'compare-row');
       var cname = el('div', 'cname');
       var namenode = document.createElement('b');
-      namenode.appendChild(redactedName(rows[j].prefix));
+      namenode.appendChild(redactedName(rows[j].head, rows[j].tail));
       cname.appendChild(namenode);
       if (rows[j].note) cname.appendChild(el('small', 'compare-note', rows[j].note));
       row.appendChild(cname);
