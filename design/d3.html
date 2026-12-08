@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>العَلّامة — اتجاه ٣: تحريري وكثيف</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--paper:#FFFFFF;--ink:#0C0D0F;--muted:#5E6470;--rule:#DCDCE0;--accent:#12703F}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--paper);color:var(--ink);font-family:'Noto Kufi Arabic',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1220px;margin:0 auto;padding:0 32px}
+  header{border-bottom:2px solid var(--ink)}
+  .bar{display:flex;align-items:center;justify-content:space-between;height:76px}
+  .brand{font-size:19px;font-weight:800}
+  .nav{display:flex;gap:26px;font-size:14px;color:var(--muted)}
+  .nav a{color:inherit;text-decoration:none}
+  .hero{display:grid;grid-template-columns:1.35fr .65fr;gap:0;border-bottom:2px solid var(--ink)}
+  .hero-l{padding:64px 0 56px;border-left:1px solid var(--rule);padding-left:36px}
+  .hero-r{padding:64px 36px 56px 0}
+  .tag{font-size:12px;letter-spacing:.12em;color:var(--muted);margin:0 0 26px;font-weight:500}
+  h1{font-size:64px;line-height:1.2;font-weight:800;letter-spacing:-.02em;margin:0 0 20px}
+  .sub{font-size:18px;line-height:1.7;color:var(--muted);margin:0 0 30px;max-width:36ch}
+  .btn{background:var(--ink);color:#fff;text-decoration:none;font-size:16px;font-weight:700;padding:16px 30px;display:inline-block;border-radius:4px}
+  .btn em{font-style:normal;color:#9BE3B8;margin-inline-start:8px}
+  .fine{font-size:12.5px;color:var(--muted);margin:16px 0 0}
+  .mini{border-top:1px solid var(--rule);padding-top:16px;margin-bottom:22px}
+  .mini:first-child{border-top:0;padding-top:0}
+  .mini b{display:block;font-size:44px;font-weight:800;line-height:1;letter-spacing:-.02em}
+  .mini span{font-size:13px;color:var(--muted)}
+  section{padding:56px 0 0}
+  .kicker{display:flex;align-items:center;gap:14px;font-size:12px;letter-spacing:.12em;color:var(--muted);margin:0 0 34px;font-weight:500}
+  .kicker::after{content:"";flex:1;height:1px;background:var(--rule)}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule)}
+  .stat{padding:30px 26px 34px;border-bottom:1px solid var(--rule)}
+  .stat+.stat{border-right:1px solid var(--rule)}
+  .stat .n{font-size:82px;font-weight:800;line-height:.95;letter-spacing:-.03em;display:block;margin-bottom:14px}
+  .stat .n small{font-size:18px;font-weight:700;color:var(--muted);margin-inline-start:6px}
+  .stat h3{font-size:17px;font-weight:700;margin:0 0 8px}
+  .stat p{font-size:14px;line-height:1.7;color:var(--muted);margin:0}
+  .tool{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:6px}
+  .card{border:1px solid var(--rule);border-radius:6px;padding:26px}
+  .card .lbl{font-size:12px;letter-spacing:.1em;color:var(--muted);margin:0 0 20px}
+  .slider{height:6px;background:var(--rule);border-radius:3px;position:relative;margin:0 0 10px}
+  .slider i{position:absolute;inset-inline-start:0;top:0;height:6px;width:46%;background:var(--ink);border-radius:3px}
+  .slider b{position:absolute;top:-7px;inset-inline-start:46%;width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid var(--ink);transform:translateX(50%)}
+  .scale{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+  .out{display:flex;align-items:flex-end;justify-content:space-between;margin-top:26px;border-top:1px solid var(--rule);padding-top:20px}
+  .out b{font-size:58px;font-weight:800;line-height:1;letter-spacing:-.02em}
+  .out span{font-size:13px;color:var(--muted)}
+  .rows{display:grid}
+  .r{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid var(--rule);font-size:15px}
+  .r:first-of-type{border-top:1px solid var(--rule)}
+  .r .nm{display:inline-flex;align-items:center;gap:2px;font-weight:700}
+  .bar2{display:inline-block;width:2.9em;height:.9em;border-radius:2px;background:#EDEDF0;position:relative;overflow:hidden}
+  .bar2::after{content:"";position:absolute;left:-10%;right:-10%;top:48%;height:1.5px;background:#8A8F99;transform:rotate(-8deg)}
+  .r.ours{background:#F4F8F5;font-weight:800;padding-inline:12px;border-bottom:0;border-radius:4px;margin-top:8px}
+  .r.ours span{color:var(--accent)}
+  @media(max-width:820px){
+    .wrap{padding:0 18px}
+    .hero{grid-template-columns:1fr}
+    .hero-l{border-left:0;padding:40px 0 26px}
+    .hero-r{padding:0 0 32px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    h1{font-size:34px;line-height:1.28}
+    .sub{font-size:15.5px}
+    .nav{display:none}
+    .stats{grid-template-columns:1fr}
+    .stat+.stat{border-right:0}
+    .stat .n{font-size:56px}
+    .tool{grid-template-columns:1fr}
+    .out b{font-size:42px}
+  }
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand">العَلّامة</div>
+  <nav class="nav"><a href="#">المزايا</a><a href="#">السعر</a><a href="#">حمّل النسخة</a></nav>
+</div></header>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-l">
+      <p class="tag">نظام إدارة تعليمي كامل باسمك</p>
+      <h1>منصّتك التعليمية، باسمك وبشعارك</h1>
+      <p class="sub">كورسات، حضور، تقارير، واتساب من رقمك أنت.</p>
+      <a class="btn" href="#">احسب سعرك في دقيقة<em>←</em></a>
+      <p class="fine">جرّب ١٤ يوم مجانًا قبل ما تدفع.</p>
+    </div>
+    <div class="hero-r">
+      <div class="mini"><b>٤٠٠</b><span>ج.م / شهر لـ١٠٠ طالب — أساسي</span></div>
+      <div class="mini"><b>٧٠٠</b><span>ج.م / شهر لـ١٠٠ طالب — برو</span></div>
+      <div class="mini"><b>١٤٩٩٩</b><span>ج.م مرة واحدة — النسخة ملكك</span></div>
+    </div>
+  </div>
+</div>
+
+<section><div class="wrap">
+  <p class="kicker">الأرقام اللي تفرق</p>
+  <div class="stats">
+    <div class="stat"><span class="n">١٤<small>يوم</small></span><h3>تجربة مجانية</h3><p>قبل ما تدفع أي حاجة.</p></div>
+    <div class="stat"><span class="n">٧<small>أيام</small></span><h3>دورة تذكير الغياب</h3><p>رسالة واتساب من رقمك للطالب الغائب.</p></div>
+    <div class="stat"><span class="n">٤<small>خطوات</small></span><h3>من الحساب للتشغيل</h3><p>احسب، كلّمنا، نجهّز نسختك، ابدأ.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <p class="kicker">السعر والمقارنة</p>
+  <div class="tool">
+    <div class="card">
+      <p class="lbl">احسب إيجارك الشهري</p>
+      <div class="slider"><i></i><b></b></div>
+      <div class="scale"><span>٥٠ طالب</span><span>١٠٠ طالب</span><span>٥٠٠ طالب</span></div>
+      <div class="out"><b>٤٠٠</b><span>ج.م / شهر — أساسي لـ١٠٠ طالب<br>برو: ٧٠٠ ج.م</span></div>
+    </div>
+    <div class="card">
+      <p class="lbl">أسعار منصات المنافسين — لـ١٠٠ طالب</p>
+      <div class="rows">
+        <div class="r"><span class="nm">M<span class="bar2"></span>ak</span><span>٤٩٩ ج.م / شهر</span></div>
+        <div class="r"><span class="nm">S<span class="bar2"></span>tr</span><span>٩٩٩ ج.م / شهر</span></div>
+        <div class="r"><span class="nm">E<span class="bar2"></span>ef</span><span>٢٧ يورو / شهر</span></div>
+        <div class="r ours"><span>العَلّامة</span><span>٤٠٠ ج.م / شهر</span></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+</body>
+</html>
